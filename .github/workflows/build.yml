@@ -15,18 +15,20 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm run typecheck && npm run build && npm test
       - run: npm i --no-save playwright && npx playwright install --with-deps chromium && npm run test:e2e
 
   ios:
+    # Mac minutes are free while the repo is public. Once it is private, only run when asked.
+    if: github.event_name == 'workflow_dispatch' || !github.event.repository.private
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with: { node-version: 24, cache: npm }
       - run: npm ci && npm run build && npx cap sync ios
       - name: Compile for the simulator
@@ -34,6 +36,12 @@ jobs:
           set -o pipefail
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -60
+      - name: Open it in an iPhone simulator
+        timeout-minutes: 12
+        run: bash tools/ios-smoke.sh build/Build/Products/Debug-iphonesimulator/App.app smoke
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: simulator, path: smoke, if-no-files-found: ignore }
 
   testflight:
     if: github.event_name == 'workflow_dispatch' && inputs.upload
@@ -45,8 +53,8 @@ jobs:
       ISSUER: ${{ secrets.ASC_ISSUER_ID }}
       KEY: ${{ secrets.ASC_KEY_P8 }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with: { node-version: 24, cache: npm }
       - run: npm ci && npm run preflight && npm run build && npx cap sync ios
       - name: Archive and upload
