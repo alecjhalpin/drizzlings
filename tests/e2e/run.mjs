@@ -132,6 +132,17 @@ const tests = {
     await p.waitForFunction(() => document.querySelector('#hud h2')?.textContent === 'Level 241');
   } },
   'corrupt save falls back to a fresh game': { rawSave: '{"level":"NaN",', run: async (p) => { await p.waitForFunction(() => document.querySelector('#hud h2')?.textContent === 'Level 1'); } },
+  'notch size arriving after a cold start moves the board below the progress bar': { viewport: { width: 402, height: 874 }, save: { ...base, level: 21, gift: { last: 'today', day: 1 } }, run: async (p) => {
+    await p.click('#play');
+    await p.waitForTimeout(1900);
+    const top = () => p.evaluate(() => { const v = window.__drizzlings.view; return v.laneY - v.cw * 0.4; });
+    const before = await top();
+    await p.evaluate(() => { const s = document.documentElement.style; s.setProperty('--t', '62px'); s.setProperty('--b', '34px'); });
+    await p.waitForTimeout(300);
+    const hud = await p.evaluate(() => Math.max(...[...document.querySelectorAll('#hud, #hud *')].map((e) => e.getBoundingClientRect().bottom)));
+    assert.ok(await top() > before + 30, `clouds moved from ${before} to ${await top()}`);
+    assert.ok(await top() >= hud - 4, `clouds at ${await top()}, progress bar ends at ${hud}`);
+  } },
   'small phone: board, queue and boosters all fit': { viewport: { width: 375, height: 667 }, save: { ...base, level: 60, gift: { last: 'today', day: 1 } }, run: async (p) => {
     const box = await p.locator('.tabs').boundingBox();
     assert.ok(box.y + box.height <= 667, 'home fits');

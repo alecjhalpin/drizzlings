@@ -578,15 +578,14 @@ function openSettings(): void {
 
 /* ---------------------------------- boot ---------------------------------- */
 
+/** Its size is the notch and home-bar insets. iOS reports them as zero until just after a cold start, so it is watched. */
+const insets = document.createElement('div');
+insets.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;width:var(--b);height:var(--t)';
+app.append(insets);
+
 function resize(): void {
   const r = app.getBoundingClientRect();
-  const probe = document.createElement('div');
-  probe.style.cssText = 'position:absolute;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)';
-  app.append(probe);
-  const cs = getComputedStyle(probe);
-  const t = parseFloat(cs.paddingTop) || 0, b = parseFloat(cs.paddingBottom) || 0;
-  probe.remove();
-  view.resize(r.width, r.height, t + 88, b + 78);
+  view.resize(r.width, r.height, insets.offsetHeight + 88, insets.offsetWidth + 78);
 }
 
 async function boot(): Promise<void> {
@@ -601,7 +600,9 @@ async function boot(): Promise<void> {
   window.addEventListener('pointerdown', unlockAudio, { passive: true });
   window.addEventListener('pointerup', unlockAudio, { passive: true });
   document.addEventListener('visibilitychange', () => holdAudio(document.hidden));
-  new ResizeObserver(resize).observe(app);
+  const sizes = new ResizeObserver(resize);
+  sizes.observe(app);
+  sizes.observe(insets);
   resize();
   if (save.level === 1) startLevel(1); else goHome();
   let last = performance.now();
