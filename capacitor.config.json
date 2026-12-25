@@ -1,0 +1,10 @@
+{
+  "appId": "com.drizzlings.game",
+  "appName": "Drizzlings",
+  "webDir": "dist/www",
+  "ios": { "contentInset": "never", "scrollEnabled": false, "backgroundColor": "#58b7f5", "preferredContentMode": "mobile" },
+  "plugins": {
+    "NativePurchases": { "autoFinishTransactions": false },
+    "SplashScreen": { "launchAutoHide": true, "launchShowDuration": 4000, "launchFadeOutDuration": 250, "backgroundColor": "#58b7f5", "showSpinner": false }
+  }
+}

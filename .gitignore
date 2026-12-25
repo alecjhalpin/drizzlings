@@ -1,0 +1,14 @@
+node_modules/
+dist/
+test-results/
+.DS_Store
+ios/App/Pods/
+ios/App/build/
+ios/App/output/
+ios/App/App/public/
+ios/DerivedData/
+xcuserdata/
+*.p8
+*.p12
+*.mobileprovision
+drizzlings-project.zip

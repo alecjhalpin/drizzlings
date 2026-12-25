@@ -1,0 +1,43 @@
+{
+  "name": "drizzlings",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Drizzlings - a cloud and bead puzzle for iOS",
+  "scripts": {
+    "levels": "node tools/build-levels.mjs",
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --serve",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-concurrency=4 \"tests/unit/*.test.mjs\"",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "ios": "npm run build && npx cap sync ios && npx cap open ios",
+    "preflight": "node tools/preflight.mjs",
+    "art": "npm run build && node tools/make-art.mjs"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^9.1.2",
+    "@capacitor-community/in-app-review": "^9.0.0",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.2.1",
+    "@capacitor/preferences": "^9.0.3",
+    "@capacitor/share": "^9.0.3",
+    "@capacitor/splash-screen": "^9.0.3",
+    "@capgo/native-purchases": "^9.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

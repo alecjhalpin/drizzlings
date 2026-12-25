@@ -1,0 +1,152 @@
+{
+  "identifier": "D217A0FF",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "5.99",
+      "familyShareable": false,
+      "internalID": "D217A000",
+      "localizations": [
+        {
+          "description": "Removes every ad between levels, for good",
+          "displayName": "No Ads",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "drizzlings.noads",
+      "referenceName": "No Ads",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "D217A001",
+      "localizations": [
+        {
+          "description": "No ads for good, 3,000 gems and 5 of each booster",
+          "displayName": "No Ads Bundle",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "drizzlings.noads_plus",
+      "referenceName": "No Ads Bundle",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "D217A002",
+      "localizations": [
+        {
+          "description": "1,500 gems and 3 of each booster. One per player",
+          "displayName": "Starter Pack",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "drizzlings.starter",
+      "referenceName": "Starter Pack",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "D217A003",
+      "localizations": [
+        {
+          "description": "Keep going now, plus 2,000 gems and 2 of each booster",
+          "displayName": "Rescue Pack",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "drizzlings.rescue",
+      "referenceName": "Rescue Pack",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "3.99",
+      "familyShareable": false,
+      "internalID": "D217A004",
+      "localizations": [
+        {
+          "description": "Open it to collect every gem inside",
+          "displayName": "Rain Barrel",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "drizzlings.barrel",
+      "referenceName": "Rain Barrel",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "D217A005",
+      "localizations": [
+        {
+          "description": "A pack of 1,000 gems",
+          "displayName": "1,000 gems",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "drizzlings.gems_1000",
+      "referenceName": "1,000 gems",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "7.99",
+      "familyShareable": false,
+      "internalID": "D217A006",
+      "localizations": [
+        {
+          "description": "A pack of 5,000 gems",
+          "displayName": "5,000 gems",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "drizzlings.gems_5000",
+      "referenceName": "5,000 gems",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "14.99",
+      "familyShareable": false,
+      "internalID": "D217A007",
+      "localizations": [
+        {
+          "description": "A pack of 10,000 gems",
+          "displayName": "10,000 gems",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "drizzlings.gems_10000",
+      "referenceName": "10,000 gems",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "D217A008",
+      "localizations": [
+        {
+          "description": "A pack of 25,000 gems",
+          "displayName": "25,000 gems",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "drizzlings.gems_25000",
+      "referenceName": "25,000 gems",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}
