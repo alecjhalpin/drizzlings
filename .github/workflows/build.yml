@@ -27,6 +27,6 @@ jobs:
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
             -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -60
       - name: Open it in an iPhone simulator
-        timeout-minutes: 12
+        timeout-minutes: 15
         run: bash tools/tour.sh
 

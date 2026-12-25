@@ -2,6 +2,10 @@
 (async () => {
   const MODE = '__MODE__', log = (...a) => console.log('TOUR ' + a.join(' '));
   const P = window.Capacitor?.isNativePlatform?.() ? window.Capacitor.Plugins : null;
+  if (MODE === 'mid' && P) { // keep the consent form off the pictures
+    const real = window.Capacitor.nativePromise.bind(window.Capacitor);
+    window.Capacitor.nativePromise = (plugin, ...a) => plugin === 'AdMob' ? Promise.reject(new Error('off for pictures')) : real(plugin, ...a);
+  }
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const seed = async (o) => {
     const text = JSON.stringify(o);
@@ -10,7 +14,7 @@
   const base = { v: 1, gems: 2000, boosters: { spot: 2, pluck: 2, rainbow: 2 }, unlocked: ['spot', 'pluck', 'rainbow'], seen: ['starter-offer', 'mystery', 'links', 'ice'], gift: { last: 'x', day: 1 }, daily: { last: '', streak: 1, done: [1, 2] } };
   if (MODE !== 'fresh' && !localStorage.getItem('tour-' + MODE)) {
     localStorage.setItem('tour-' + MODE, '1');
-    await seed({ ...base, level: MODE === 'mid' ? 20 : 6 });
+    await seed({ ...base, level: MODE === 'mid' ? 20 : 1, noAds: MODE === 'mid' });
     location.reload(); return;
   }
   while (!window.__drizzlings) await wait(100);
