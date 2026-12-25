@@ -17,14 +17,14 @@
 
 1. In AdMob, add an iOS app with one **interstitial** and one **rewarded** unit. Under Privacy & messaging, publish the European consent message and the IDFA message.
 2. Put the two unit IDs in `src/config.ts` and set `testing: false`. Put the AdMob **app** ID in `ios/App/App/Info.plist` as `GADApplicationIdentifier`.
-3. Fill in the names and email in `store/privacy.html` and `store/support.html`, host both (GitHub Pages is free) and put their addresses in `src/config.ts`.
+3. Fill in the names and email in `store/privacy.html` and `store/support.html`, host both (GitHub Pages is free, but on a free account only from a public repository, so use a separate small public one if the game's is private) and put their addresses in `src/config.ts`.
 4. Run `npm run preflight`. It lists anything still missing.
 
 ## 4. Build
 
-**With a Mac:** install Xcode and Node 24, run `npm install`, then `npm run ios`. Choose your team under Signing, pick an iPhone and press Run. Test purchases work straight away in the simulator, because the project includes a StoreKit test file.
+**With a Mac:** install Xcode and Node 24, run `npm install`, then `npm run ios`. Choose your team under Signing, pick an iPhone and press Run. The project includes a StoreKit test file meant to make test purchases work in the simulator before anything exists in App Store Connect. That part has not been tried yet.
 
-**Without a Mac:** push the project to GitHub. The included workflow compiles it on Apple hardware on every push. To upload to TestFlight, add four repository secrets, then run the Build workflow with **upload** ticked:
+**Without a Mac:** push the project to GitHub. The included workflow compiles it on Apple hardware and opens it in a simulator, on every push while the repository is public. Once it is private, Mac time counts against your free monthly minutes, so the Mac part only runs when you start it from the Actions tab. To upload to TestFlight, add four repository secrets, then run the Build workflow with **upload** ticked:
 
 | Secret | Where it comes from |
 |---|---|
