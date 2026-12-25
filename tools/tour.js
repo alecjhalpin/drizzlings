@@ -20,7 +20,7 @@
   while (!window.__drizzlings) await wait(100);
   await wait(3000);
   const probe = () => { const d = document.body.appendChild(document.createElement('i')); d.style.cssText = 'position:fixed;padding:var(--t) 0 var(--b)'; const c = getComputedStyle(d), t = c.paddingTop + ' ' + c.paddingBottom; d.remove(); return t; };
-  log('start', MODE, innerWidth + 'x' + innerHeight, 'dpr', devicePixelRatio, 'insets', probe());
+  log('board top', window.__drizzlings.view.top, 'bottom', window.__drizzlings.view.bottom); log('start', MODE, innerWidth + 'x' + innerHeight, 'dpr', devicePixelRatio, 'insets', probe());
   if (MODE === 'ad' && P) {
     try {
       await P.AdMob.initialize({ initializeForTesting: true }); log('ads initialised');
@@ -34,7 +34,6 @@
   let last = '', frames = 0, slow = 0, prev = performance.now();
   (function f(t) { frames++; if (t - prev > 34) slow++; prev = t; requestAnimationFrame(f); })(prev);
   setInterval(() => { log('frames in 10s', frames, 'slow', slow); frames = slow = 0; }, 10000);
-  if (MODE === 'mid') await wait(9000);
   for (;;) {
     await wait(330);
     const s = document.querySelector('.sheet');

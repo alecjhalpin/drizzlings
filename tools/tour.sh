@@ -9,7 +9,7 @@ note() { echo "@ $((SECONDS-t0))s $*"; }
 lim() { local n=$1; shift; perl -e 'alarm shift; exec @ARGV or die' "$n" "$@"; } # stop a step that hangs
 tour() { # mode, then the seconds to wait before each picture
   local m=$1 n=0 s; shift
-  node -e 'const f=require("fs");const [,m,o]=process.argv;f.writeFileSync(o,f.readFileSync("orig.html","utf8").replace("</body>",()=>"<script>"+f.readFileSync("tools/tour.js","utf8").replace("__MODE__",m)+"</script></body>"))' "$m" "$HTML"
+  node -e 'const f=require("fs");const [,m,o]=process.argv;f.writeFileSync(o,f.readFileSync("orig.html","utf8").replace("</body>",()=>"<script>"+f.readFileSync("tools/tour.js","utf8").replace("__MODE__",m)+"</script></body>"))' "${m%2}" "$HTML"
   lim 60 xcrun simctl terminate "$SIM" "$ID" 2> /dev/null || true
   note "$m install"; lim 90 xcrun simctl install "$SIM" "$APP" || note "$m INSTALL FAILED $?"
   note "$m launch"; xcrun simctl launch --console-pty "$SIM" "$ID" > "$m.log" 2>&1 < /dev/null &
@@ -24,7 +24,6 @@ tour() { # mode, then the seconds to wait before each picture
   LC_ALL=C grep -aE 'TOUR|AdMob|ERROR|rror|❌' "$m.log" | LC_ALL=C cut -c1-260 | head -40 | sed "s/^/[$m] /" || true
 }
 note booted
-tour ad 10 12 8 8
-tour mid 10 8 14 12
-tour fresh 8 16 14 12
+tour fresh 12 10
+tour fresh2 14 12
 note done
